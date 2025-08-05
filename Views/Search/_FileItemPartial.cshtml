@@ -1,0 +1,28 @@
+@model DocSearchApp.Models.FileItem
+
+@if (Model.IsDirectory)
+{
+    <li>
+        <strong>📁 <a href="@Url.Action("Index", "Search", new { path = Model.Path })">@Model.Name</a></strong>
+    </li>
+}
+else
+{
+   <li>
+    📄 @Model.Name
+    <br />
+
+    <button onclick="window.open('@Url.Action("ViewFile", "Search", new { filePath = Model.Path })', '_blank')">
+    🔍 View
+</button>
+
+
+    <button onclick="if(confirm('คุณต้องการดาวน์โหลดไฟล์นี้หรือไม่?')) 
+        window.location.href='@Url.Action("Download", "Search", new { filePath = Model.Path })'">
+        ⬇️ Download
+    </button>
+
+    <br />
+    <small>@(Model.Size / 1024) KB, @Model.LastModified.ToShortDateString()</small>
+</li>
+}

@@ -1,0 +1,37 @@
+@model List<DocSearchApp.Models.FileItem>
+
+@{
+    ViewData["Title"] = "ค้นหาเอกสาร";
+    string currentPath = ViewBag.CurrentPath as string ?? "";
+}
+
+<h2>ค้นหาเอกสาร</h2>
+
+<form method="get" asp-controller="Search" asp-action="Index">
+    <input type="text" name="search" placeholder="พิมพ์ชื่อไฟล์ที่ต้องการค้นหา" />
+    <input type="hidden" name="path" value="@currentPath" />
+    <button type="submit">🔍 ค้นหา</button>
+</form>
+@if (ViewBag.CurrentPath != null && ViewBag.CurrentPath.ToString() != "")
+{
+    <p>
+        📁📁 Path: @ViewBag.CurrentPath 📁📁
+        <br />
+        <a href="@Url.Action("Index", "Search", new { path = "" })">🔙 กลับโฟลเดอร์หลัก</a>
+    </p>
+}
+
+
+@if (Model.Any())
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            @await Html.PartialAsync("_FileItemPartial", item)
+        }
+    </ul>
+}
+else
+{
+    <p>ไม่พบเอกสาร</p>
+}

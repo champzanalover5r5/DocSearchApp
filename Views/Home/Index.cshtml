@@ -1,0 +1,15 @@
+﻿@model List<DocSearchApp.Models.FileItem>
+
+@foreach (var item in Model)
+{
+    <p>@item.Name</p>
+}
+
+
+
+<ul>
+@foreach (var item in Model)
+{
+    @Html.Partial("_FileItemPartial", item)
+}
+</ul>
